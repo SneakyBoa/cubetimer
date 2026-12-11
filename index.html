@@ -7,28 +7,46 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-state="idle">
-  <section id="stats-bar" class="stats-bar" aria-label="Rolling averages">
-    <div class="stat-item">
-      <span class="stat-label">ao5</span>
-      <span id="stat-ao5" class="stat-value">-</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-label">ao12</span>
-      <span id="stat-ao12" class="stat-value">-</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-label">ao50</span>
-      <span id="stat-ao50" class="stat-value">-</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-label">ao100</span>
-      <span id="stat-ao100" class="stat-value">-</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-label">ao1000</span>
-      <span id="stat-ao1000" class="stat-value">-</span>
-    </div>
-  </section>
+  <header id="top-chrome" class="top-chrome">
+    <section id="stats-bar" class="stats-bar" aria-label="Rolling averages">
+      <div class="stat-item">
+        <span class="stat-label">ao5</span>
+        <span id="stat-ao5" class="stat-value">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">ao12</span>
+        <span id="stat-ao12" class="stat-value">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">ao50</span>
+        <span id="stat-ao50" class="stat-value">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">ao100</span>
+        <span id="stat-ao100" class="stat-value">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">ao1000</span>
+        <span id="stat-ao1000" class="stat-value">-</span>
+      </div>
+    </section>
+
+    <section id="scramble-bar" class="scramble-bar" aria-label="3x3 Scramble">
+      <p id="scramble-text" class="scramble-text" aria-live="polite"></p>
+      <button
+        id="scramble-refresh"
+        class="scramble-refresh"
+        type="button"
+        aria-label="Generate new scramble"
+        title="New scramble"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+      </button>
+    </section>
+  </header>
 
   <main id="timer-zone" class="timer-container" aria-live="off">
     <div id="timer-display" class="timer-display" data-state="idle">0.00</div>

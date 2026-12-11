@@ -33,11 +33,23 @@ body {
   overscroll-behavior: none;
 }
 
-.stats-bar {
+.top-chrome {
   position: fixed;
   top: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  width: max-content;
+  max-width: calc(100vw - 26.5rem);
+  transition: opacity 180ms ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.stats-bar {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,9 +60,62 @@ body {
   border-radius: 0.75rem;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: opacity 180ms ease;
-  pointer-events: none;
-  z-index: 10;
+}
+
+.scramble-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  padding: 0.6rem 0.85rem 0.6rem 1.15rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.scramble-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(0.92rem, 1.5vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  word-spacing: 0.28em;
+  text-align: center;
+  color: var(--text);
+}
+
+.scramble-refresh {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, transform 160ms ease;
+}
+
+.scramble-refresh:hover {
+  color: var(--text);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+}
+
+.scramble-refresh:active {
+  transform: rotate(90deg);
+}
+
+.scramble-refresh:focus-visible {
+  outline: 2px solid var(--ready);
+  outline-offset: 2px;
 }
 
 .stat-item {
@@ -210,37 +275,66 @@ body {
 /* Hide UI chrome while running and dim during hold/ready for zero distractions */
 body[data-state="running"] .timer-hint,
 body[data-state="running"] .history-panel,
-body[data-state="running"] .stats-bar {
+body[data-state="running"] .top-chrome {
   opacity: 0;
   pointer-events: none;
 }
 
 body[data-state="holding"] .history-panel,
 body[data-state="ready"] .history-panel,
-body[data-state="holding"] .stats-bar,
-body[data-state="ready"] .stats-bar {
+body[data-state="holding"] .top-chrome,
+body[data-state="ready"] .top-chrome {
   opacity: 0.2;
   pointer-events: none;
 }
 
+body[data-state="running"] .scramble-bar,
+body[data-state="holding"] .scramble-bar,
+body[data-state="ready"] .scramble-bar {
+  pointer-events: none;
+}
+
 @media (max-width: 960px) and (min-width: 721px) {
-  .stats-bar {
+  .top-chrome {
     left: 13.75rem;
     right: 1.25rem;
+    width: auto;
+    max-width: none;
     transform: none;
+  }
+
+  .stats-bar {
     gap: 0.9rem;
   }
 }
 
 @media (max-width: 720px) {
-  .stats-bar {
+  .top-chrome {
     top: 1rem;
     left: 1rem;
     right: 1rem;
+    width: auto;
+    max-width: none;
     transform: none;
+    gap: 0.55rem;
+  }
+
+  .stats-bar {
+    width: 100%;
     gap: 0.5rem;
     padding: 0.55rem 0.65rem;
     justify-content: space-between;
+  }
+
+  .scramble-bar {
+    width: 100%;
+    padding: 0.5rem 0.65rem 0.5rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .scramble-text {
+    font-size: 0.88rem;
+    word-spacing: 0.2em;
   }
 
   .stat-item {
@@ -267,9 +361,21 @@ body[data-state="ready"] .stats-bar {
     font-size: clamp(3.25rem, 18vh, 6rem);
   }
 
-  .stats-bar {
+  .top-chrome {
     top: 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .stats-bar {
     padding: 0.45rem 0.85rem;
+  }
+
+  .scramble-bar {
+    padding: 0.4rem 0.65rem 0.4rem 0.85rem;
+  }
+
+  .scramble-text {
+    font-size: 0.85rem;
   }
 
   .history-panel {

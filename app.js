@@ -2,12 +2,18 @@
   const HOLD_DURATION_MS = 300;
   const AVERAGE_SIZES = [5, 12, 50, 100, 1000];
   const STORAGE_KEY = "cube-timer:solves:v1";
+  const SCRAMBLE_LENGTH = 20;
+  const SCRAMBLE_FACES = ["U", "D", "L", "R", "F", "B"];
+  const FACE_AXIS = { U: 0, D: 0, L: 1, R: 1, F: 2, B: 2 };
+  const SCRAMBLE_MODIFIERS = ["", "'", "2"];
 
   const timerZoneEl = document.getElementById("timer-zone");
   const displayEl = document.getElementById("timer-display");
   const hintEl = document.getElementById("timer-hint");
   const solveListEl = document.getElementById("solve-list");
   const solveCountEl = document.getElementById("solve-count");
+  const scrambleTextEl = document.getElementById("scramble-text");
+  const scrambleRefreshEl = document.getElementById("scramble-refresh");
   const statEls = Object.fromEntries(
     AVERAGE_SIZES.map((size) => [size, document.getElementById(`stat-ao${size}`)])
   );
@@ -42,6 +48,42 @@
     } catch {
       // Ignore storage quota or private-mode errors gracefully
     }
+  }
+
+  function generateScramble(length = SCRAMBLE_LENGTH) {
+    const moves = [];
+    let prevFace = null;
+    let prevAxis = null;
+    let prevPrevAxis = null;
+
+    for (let i = 0; i < length; i += 1) {
+      const candidates = SCRAMBLE_FACES.filter((face) => {
+        if (face === prevFace) return false;
+        if (
+          prevPrevAxis !== null &&
+          prevAxis === prevPrevAxis &&
+          FACE_AXIS[face] === prevAxis
+        ) {
+          return false;
+        }
+        return true;
+      });
+
+      const face = candidates[Math.floor(Math.random() * candidates.length)];
+      const modifier =
+        SCRAMBLE_MODIFIERS[Math.floor(Math.random() * SCRAMBLE_MODIFIERS.length)];
+
+      moves.push(`${face}${modifier}`);
+      prevPrevAxis = prevAxis;
+      prevAxis = FACE_AXIS[face];
+      prevFace = face;
+    }
+
+    return moves.join(" ");
+  }
+
+  function renderNewScramble() {
+    scrambleTextEl.textContent = generateScramble();
   }
 
   function formatTime(ms) {
@@ -185,6 +227,7 @@
     saveSolves();
     prependSolve(elapsed);
     renderStats();
+    renderNewScramble();
     setState("stopped");
   }
 
@@ -295,10 +338,18 @@
     }
   });
 
+  scrambleRefreshEl.addEventListener("click", () => {
+    if (state !== "idle") return;
+    renderNewScramble();
+    // Release focus so pressing Space immediately afterward starts the timer
+    scrambleRefreshEl.blur();
+  });
+
   // Initial hydrate from localStorage
   if (solves.length > 0) {
     displayEl.textContent = formatTime(solves[solves.length - 1]);
   }
   renderAllSolves();
   renderStats();
+  renderNewScramble();
 })();
