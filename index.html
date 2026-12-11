@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Cube Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-state="idle">
+  <section id="stats-bar" class="stats-bar" aria-label="Rolling averages">
+    <div class="stat-item">
+      <span class="stat-label">ao5</span>
+      <span id="stat-ao5" class="stat-value">-</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">ao12</span>
+      <span id="stat-ao12" class="stat-value">-</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">ao50</span>
+      <span id="stat-ao50" class="stat-value">-</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">ao100</span>
+      <span id="stat-ao100" class="stat-value">-</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">ao1000</span>
+      <span id="stat-ao1000" class="stat-value">-</span>
+    </div>
+  </section>
+
+  <main id="timer-zone" class="timer-container" aria-live="off">
+    <div id="timer-display" class="timer-display" data-state="idle">0.00</div>
+    <p id="timer-hint" class="timer-hint">Hold Space or Touch to start</p>
+  </main>
+
+  <aside id="history-panel" class="history-panel" aria-label="Solve history">
+    <div class="history-header">
+      <span class="history-title">Solves</span>
+      <span id="solve-count" class="solve-count">0</span>
+    </div>
+    <ol id="solve-list" class="solve-list"></ol>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
